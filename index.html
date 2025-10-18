@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>William Mesquita da Costa - Desenvolvedor & Pesquisador</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+        
+        .cv-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .header-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 3rem 2rem;
+            position: relative;
+        }
+        
+        .header-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.2);
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-info {
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+        
+        .contact-item i {
+            width: 20px;
+            margin-right: 1rem;
+            opacity: 0.8;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #e74c3c;
+        }
+        
+        .skill-item {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin: 0.3rem;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .skill-react {
+            background: linear-gradient(135deg, #61dafb, #21a9c7);
+        }
+        
+        .skill-js {
+            background: linear-gradient(135deg, #f7df1e, #e6c200);
+            color: #333;
+        }
+        
+        .skill-node {
+            background: linear-gradient(135deg, #68a063, #4f7942);
+        }
+        
+        .experience-item {
+            border-left: 3px solid #3498db;
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 13px;
+            height: 13px;
+            background: #3498db;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #3498db;
+        }
+        
+        .job-title {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+        
+        .company {
+            color: #7f8c8d;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .period {
+            background: #ecf0f1;
+            color: #7f8c8d;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        
+        .project-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .project-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+        }
+        
+        .tech-stack {
+            margin-top: 1rem;
+        }
+        
+        .tech-tag {
+            background: #e8f4fd;
+            color: #2980b9;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin: 0.2rem;
+            display: inline-block;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            border-radius: 10px;
+            background: #ecf0f1;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        
+        .education-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .name {
+                font-size: 2rem;
+            }
+            .cv-container {
+                margin: 1rem;
+                border-radius: 15px;
+            }
+            .header-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header Section -->
+        <div class="header-section text-center">
+
+            <h1 class="name">William Mesquita da Costa</h1>
+            <p class="title">Desenvolvedor Full Stack & Pesquisador em Bioinformática</p>
+            
+            <div class="contact-info">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>neoscienzatechnology@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Lattes: 3469140162435903</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span>linkedin.com/in/william-mesquita-335188372</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github"></i>
+                            <span>github.com/neoscienzatechnology-lgtm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid p-4">
+            <div class="row">
+                <!-- Left Column -->
+                <div class="col-lg-4">
+                    <!-- Skills Section -->
+                    <div class="mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-code me-2"></i>Habilidades Técnicas
+                        </h3>
+                        
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted mb-2">Desenvolvimento</h6>
+                            <span class="skill-item skill-react">React.js</span>
+                            <span class="skill-item skill-js">JavaScript</span>
+                            <span class="skill-item skill-js">TypeScript</span>
+                            <span class="skill-item skill-node">Node.js</span>
+                            <span class="skill-item">HTML5/CSS3</span>
+                            <span class="skill-item">Bootstrap</span>
+                            <span class="skill-item">Git/GitHub</span>
+                            <span class="skill-item">Mobile Development</span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted mb-2">Bioinformática</h6>
+                            <span class="skill-item">Docking Molecular</span>
+                            <span class="skill-item">Autodock Vina</span>
+                            <span class="skill-item">Dinâmica Molecular</span>
+                            <span class="skill-item">Bioisósteros</span>
+                            <span class="skill-item">Modelagem Molecular</span>
+                            <span class="skill-item">Análise de Proteínas</span>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted mb-2">Pesquisa & Análise</h6>
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">R</span>
+                            <span class="skill-item">Metabolômica</span>
+                            <span class="skill-item">Fitoquimica</span>
+                            <span class="skill-item">Toxicologia</span>
+                            <span class="skill-item">Business Model Canvas</span>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-globe me-2"></i>Idiomas
+                        </h3>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-bold">Português</span>
+                                <span class="text-muted">Nativo</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 100%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-bold">Inglês</span>
+                                <span class="text-muted">Avançado</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="fw-bold">Espanhol</span>
+                                <span class="text-muted">Intermediário</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-graduation-cap me-2"></i>Formação
+                        </h3>
+                        <div class="education-item">
+                            <h6 class="fw-bold mb-1">Engenharia da Computação</h6>
+                            <p class="text-muted mb-1">Universidade de Franca (UNIFRAN)</p>
+                            <small class="text-muted">2022 - 2025</small>
+                        </div>
+                        <div class="education-item">
+                            <h6 class="fw-bold mb-1">Farmácia</h6>
+                            <p class="text-muted mb-1">Universidade Federal de Alfenas (UNIFAL/MG)</p>
+                            <small class="text-muted">2016 - 2023</small>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-lg-8">
+                    <!-- About Section -->
+                    <div class="mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-user me-2"></i>Sobre Mim
+                        </h3>
+                        <p class="text-muted lh-lg text-justify" style="text-align: justify;">
+                            Desenvolvedor Full Stack e Pesquisador em Bioinformática com sólida formação científica e transição para tecnologia. Especialista em desenvolvimento de soluções tecnológicas aplicadas à pesquisa, com experiência em modelagem molecular, docking molecular e desenvolvimento de aplicativos mobile. Combino conhecimento científico com habilidades de programação para criar soluções inovadoras na interseção entre ciência e tecnologia.
+                        </p>
+                    </div>
+
+                    <!-- Experience Section -->
+                    <div class="mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-briefcase me-2"></i>Experiência Profissional
+                        </h3>
+                        
+                        <div class="experience-item">
+                            <div class="job-title">Diretor Pedagógico e Professor</div>
+                            <div class="company">Santos Tech</div>
+                            <div class="period">2024 - Presente</div>
+                            <ul class="text-muted">
+                                <li>Ensino de programação do nível básico ao avançado</li>
+                                <li>Desenvolvimento de currículo e material didático</li>
+                                <li>Mentoria e orientação de alunos em projetos práticos</li>
+                                <li>Capacitação em tecnologias modernas de desenvolvimento</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="job-title">CEO</div>
+                            <div class="company">Neoscienza Technology - Empresa Júnior UNIFAL/MG</div>
+                            <div class="period">2017 - 2020</div>
+                            <ul class="text-muted">
+                                <li>Liderança e gestão estratégica da empresa júnior</li>
+                                <li>Desenvolvimento de soluções tecnológicas inovadoras</li>
+                                <li>Coordenação de equipes multidisciplinares</li>
+                                <li>Implementação de projetos de inovação tecnológica</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="job-title">Pesquisador em Bioinformática</div>
+                            <div class="company">Universidade Federal de Alfenas (UNIFAL/MG)</div>
+                            <div class="period">2017 - Presente</div>
+                            <ul class="text-muted">
+                                <li>Desenvolvimento de abordagens in silico para descoberta de fármacos</li>
+                                <li>Especialização em docking molecular e construção de bioisósteros</li>
+                                <li>Pesquisa em CYP51 da Candida albicans para desenvolvimento de antifúngicos</li>
+                                <li>Estudos metabolômicos e fitoquímicos de Ocotea spp.</li>
+                                <li>Desenvolvimento de aplicativo mobile para apoio à pesquisa</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="job-title">Auxiliar de Engenharia</div>
+                            <div class="company">COMAU do Brasil</div>
+                            <div class="period">2014 - 2016</div>
+                            <ul class="text-muted">
+                                <li>Suporte técnico em projetos de automação industrial</li>
+                                <li>Auxílio no desenvolvimento de soluções tecnológicas</li>
+                                <li>Documentação técnica e controle de qualidade</li>
+                                <li>Colaboração em equipes multidisciplinares</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="job-title">Coordenador de Projeto de Extensão</div>
+                            <div class="company">Plantas Tóxicas: Belas e Perigosas</div>
+                            <div class="period">2018 - 2020</div>
+                            <ul class="text-muted">
+                                <li>Coordenação e elaboração de cartilhas educativas</li>
+                                <li>Desenvolvimento de material didático digital</li>
+                                <li>Ministração de minicursos sobre LinkedIn e Business Model Canvas</li>
+                                <li>Gestão de equipe e planejamento de atividades</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Projects Section -->
+                    <div class="mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-rocket me-2"></i>Projetos Destacados
+                        </h3>
+                        
+                        <div class="project-card">
+                            <h5 class="project-title">
+                                <i class="fas fa-dna me-2 text-primary"></i>
+                                Desenvolvimento de Antifúngicos - CYP51
+                            </h5>
+                            <p class="text-muted mb-3">
+                                Abordagens in silico aplicadas à CYP51 da Candida albicans para desenvolvimento de antifúngicos utilizando dockagem molecular e bioisosterismo.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Autodock Vina</span>
+                                <span class="tech-tag">Docking Molecular</span>
+                                <span class="tech-tag">Bioisósteros</span>
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Modelagem Molecular</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <h5 class="project-title">
+                                <i class="fas fa-leaf me-2 text-success"></i>
+                                Estudo Metabolômico - Ocotea spp.
+                            </h5>
+                            <p class="text-muted mb-3">
+                                Estudo metabolômico e fitoquímico de Ocotea spp. para descoberta de moléculas anti-inflamatórias inovadoras e isolamento de compostos bioativos.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Metabolômica</span>
+                                <span class="tech-tag">Fitoquímica</span>
+                                <span class="tech-tag">Anti-inflamatórios</span>
+                                <span class="tech-tag">R</span>
+                                <span class="tech-tag">Análise Estatística</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <h5 class="project-title">
+                                <i class="fas fa-mobile-alt me-2 text-info"></i>
+                                App Mobile para Bioinformática
+                            </h5>
+                            <p class="text-muted mb-3">
+                                Desenvolvimento de aplicativo mobile para apoio à pesquisa em bioinformática, facilitando o acesso a ferramentas de análise molecular.
+                            </p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">React Native</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">APIs Científicas</span>
+                                <span class="tech-tag">Interface Intuitiva</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certifications -->
+                    <div class="mb-4">
+                        <h3 class="section-title">
+                            <i class="fas fa-certificate me-2"></i>Certificações
+                        </h3>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-dna text-primary me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="mb-1">Docking Molecular</h6>
+                                        <small class="text-muted">Autodock Vina</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-atom text-success me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="mb-1">MB-Isoster</h6>
+                                        <small class="text-muted">Construção de Bioisósteros</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fab fa-linkedin text-info me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="mb-1">Marketing Pessoal</h6>
+                                        <small class="text-muted">LinkedIn</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="fas fa-chart-line text-warning me-3 fs-4"></i>
+                                    <div>
+                                        <h6 class="mb-1">Business Model Canvas</h6>
+                                        <small class="text-muted">Gestão e Inovação</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animate progress bars on load
+        window.addEventListener('load', function() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+        });
+
+        // Print functionality
+        function printCV() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
